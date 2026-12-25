@@ -15,10 +15,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      # 只做「能不能编译」和「规则分类器对不对」，不安装 FastAPI/Playwright：
+      # 只做编译检查和单元测试，不安装 FastAPI/Playwright：
       # 适配器不在仓库里，装全依赖既慢也没意义。
       - name: Compile check
         run: python -m compileall -q app launcher.py tests
 
-      - name: Rule classifier tests
+      - name: Unit tests
         run: python -m unittest discover -s tests -v

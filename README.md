@@ -41,7 +41,7 @@ flowchart LR
     M --> W["app/web<br/>单页前端（无构建）"]
 ```
 
-核心逻辑与平台解耦：换一个平台，只换 `collector/` 下的适配器，`db` / `main` / `web` 不动。
+采集层提供适配器接口。当前主库、前端打开和两种链接导出仍使用抖音字段或地址，接入其他平台还需调整这些位置。
 
 ## 三个真正花时间的地方
 
@@ -104,10 +104,10 @@ python launcher.py --collect  # 抓取本人收藏
 ## 测试
 
 ```bash
-python -m unittest discover -s tests -v     # 23 条用例（分类器 8 · 状态机 7 · 存取层 8），零依赖
+python -m unittest discover -s tests -v     # 31 条用例（分类器 8 · 状态机 7 · 存取层 8 · 文稿导入 8），零依赖
 ```
 
-CI（`.github/workflows/smoke.yml`）只做编译检查和分类器单测，不安装 FastAPI / Playwright——适配器不在仓库里，装全依赖既慢也没意义。
+CI（`.github/workflows/smoke.yml`）执行编译检查和 unittest 测试发现，不安装 FastAPI / Playwright——适配器不在仓库里，装全依赖既慢也没意义。
 
 ## 目录
 
@@ -126,3 +126,17 @@ LICENSE             代码 MIT
 ---
 
 首发于 github.com/assist1st/favtool-video-lib · 2026-11
+
+## 单条文稿导入（本地开发版）
+
+Python 3.11+，在项目根目录运行。前两条命令只需标准库。CSV 行号从数据行 1 开始。未提供正文会写入 missing_transcript。请确认字幕或视频与链接对应。
+
+    python -m app.transcript --csv links.csv --row 1
+    python -m app.transcript --csv links.csv --row 1 --text captions.vtt --kind auto
+    python -m app.transcript --url "https://www.youtube.com/watch?v=abcdefghijk" --video clip.mp4 --model "models/small" --ffmpeg ffmpeg
+
+支持 UTF-8 SRT、VTT、普通 TXT、[起秒-止秒] TXT。kind 取 author、auto、asr、unknown。视频路径适用于本地中文短片，需要 FFmpeg、本地模型目录及 faster-whisper 和 numpy，音频在内存中处理。可用 --prompt 指定转写提示。无自动下载、在线模型或自动摘要。实跑使用 Python 3.13、faster-whisper 1.2.1、CTranslate2 4.9.0、NumPy 2.5.5。
+
+结果位于 data/transcripts/平台/视频ID/，保留输入链接、规范链接、原稿、类型及段落。相同输入复用记录，补稿和修改生成独立版本，旧缺稿记录保留。原始链接可能含私有参数，请勿上传。文本不做自动纠错。遇到错稿请核对来源，再生成新版本。该命令独立于主库和网页。
+
+    python -m unittest discover -s tests
