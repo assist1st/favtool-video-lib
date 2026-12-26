@@ -1,0 +1,2 @@
+# Preserve the exact bytes of fixtures bound to manifests and snapshots.
+examples/** -text

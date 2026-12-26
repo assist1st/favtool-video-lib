@@ -1,0 +1,54 @@
+{
+  "transcript_version_id": "FILLED_AT_RUNTIME",
+  "author": "执行者（AI 助手）阅读原稿后人工撰写",
+  "method": "人工阅读 SRT 原稿后撰写独立 note JSON，非自动 LLM 摘要生成",
+  "auto_generated": false,
+  "human_involved": true,
+  "human_note": "已按开头、中间、结尾三处抽查原稿文本，并单独核对数字、专名与限定词。",
+  "viewpoints": [
+    {
+      "text": "建议低频、限量整理收藏：固定每周三晚二十分钟、单次上限三十条。",
+      "citations": [
+        {"segment_id": 2, "quote": "我们建议每周三晚上只留二十分钟，一次最多处理三十条。"}
+      ]
+    },
+    {
+      "text": "将入口分成三个盒子，并优先定期复核而非直接删除。",
+      "citations": [
+        {"segment_id": 3, "quote": "工具内部可以把入口分成三个盒子：待读、方法和素材。"},
+        {"segment_id": 5, "quote": "如果超过七天都没打开，就把它放进待复核，而不是直接删除。"}
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原稿明确提出周三晚二十分钟、三十条的数值设定",
+      "segment_id": 2,
+      "quote": "二十分钟，一次最多处理三十条",
+      "evidence_sufficient": true
+    },
+    {
+      "claim": "原稿明确说明数值上限只是演示设定值而非平台限制",
+      "segment_id": 4,
+      "quote": "注意这里的上限是演示设定值，不是平台限制，也不是通用标准。",
+      "evidence_sufficient": true
+    }
+  ],
+  "limitations": [
+    "二十分钟、三十条、七天、三个盒子均为原创演示脚本设定值；第 4 段明确限定其不是平台限制或通用标准。",
+    "本示例只含字幕文本、不含真实视频画面；阅读页已如实显示无关联视频提示，不伪造画面证据。"
+  ],
+  "review_points": [
+    {"segment_id": 2, "reason": "回看二十分钟与三十条的具体数值"},
+    {"segment_id": 4, "reason": "回看影响结论的限定词「不是平台限制」"},
+    {"segment_id": 7, "reason": "核对冲突笔记的优先级顺序（先发布时间、后样本量）"}
+  ],
+  "verification": {
+    "method": "executor_manual_spotcheck_start_middle_end",
+    "spot_checks": [
+      {"position": "开头", "segment_id": 1, "result": "与原稿逐字一致", "note": "首句强调先别急着写摘要。"},
+      {"position": "中间", "segment_id": 5, "result": "与原稿逐字一致", "note": "第 4 段限定词已同步纳入摘要限定部分。"},
+      {"position": "结尾", "segment_id": 9, "result": "与原稿逐字一致", "note": "末句说明演示流程边界，无额外引申。"}
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "纯合成可信清单示例：text_sha256 对应字幕解码后原文的 sha256；items.media_sha256 对应媒体文件 sha256。仅用于离线演示，非真实平台数据。",
+  "text_sha256": {
+    "7100000000000000001": "9c85cfbc0c7af7fcbc42bba9cf2864da7177c96351e425a45831ec14bf98c2b8",
+    "7100000000000000002": "d0f0576f5c999a6856985ac053b662e6d19529297269fa392fa9e8938afa941a"
+  },
+  "items": {
+    "7100000000000000001": {
+      "text_sha256": "9c85cfbc0c7af7fcbc42bba9cf2864da7177c96351e425a45831ec14bf98c2b8"
+    }
+  }
+}
