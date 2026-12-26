@@ -97,22 +97,28 @@ def parse(raw, suffix):
 
 
 def transcribe(video, model, ffmpeg, prompt):
-    import numpy as np
-    from faster_whisper import WhisperModel
-    pcm = subprocess.run([ffmpeg, "-nostdin", "-v", "error", "-i", str(video),
-                          "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
-                         check=True, stdout=subprocess.PIPE).stdout
-    audio = np.frombuffer(pcm, dtype="<i2").astype("float32") / 32768
-    engine = WhisperModel(str(model), device="cpu", compute_type="int8",
-                          cpu_threads=6, local_files_only=True)
-    segments, _ = engine.transcribe(audio, language="zh", vad_filter=True, beam_size=5, initial_prompt=prompt)
-    return "\n".join(f"[{s.start:.3f}-{s.end:.3f}] {s.text.strip()}" for s in segments)
+    import shutil
+    from app.ingest import whisper_transcribe
+    if not ffmpeg or (ffmpeg == "ffmpeg" and not shutil.which("ffmpeg")):
+        try:
+            import imageio_ffmpeg
+            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError:
+            ffmpeg = ffmpeg or "ffmpeg"
+    segs, _ = whisper_transcribe(Path(video), Path(model), ffmpeg,
+                                 {"language": "zh", "vad_filter": True, "beam_size": 5,
+                                  "compute_type": "int8", "cpu_threads": 6, "prompt": prompt})
+    return "\n".join(f"[{s['start']:.3f}-{s['end']:.3f}] {s['text']}" for s in segs)
 
 
 def save(meta, raw, fmt, kind, root):
     chunks = parse(raw, fmt) if raw is not None else []
     data = dict(**meta, status="ready" if chunks else "missing_transcript",
-                kind=kind if chunks else None, format=fmt, raw=raw, segments=chunks)
+                kind=kind if chunks else None, format=fmt, raw=raw, segments=chunks,
+                # Legacy manual entry never self-certifies source ownership or rights.
+                source_verified=False, source_status="unverified_manual",
+                verified_result=False, usage_basis="unverified",
+                source_verification_note="旧手工接口有文本不代表来源已核对；归属与内容使用依据均未独立核验。")
     body = json.dumps(data, ensure_ascii=False, indent=2)
     folder = root / meta["platform"] / meta["platform_item_id"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -139,6 +145,10 @@ def main():
     a = p.parse_args()
     try:
         meta = source(a.url) if a.url else from_csv(a.csv, a.row)
+        pid = str(meta["platform_item_id"])
+        for manual in (a.text, a.video):
+            if manual and manual.stem.isdigit() and manual.stem != pid:
+                raise ValueError(f"手工文件 {manual.name} 的文件名 ID 与平台 ID 不一致，拒绝串片")
         raw = fmt = None
         if a.text:
             raw, fmt = a.text.read_bytes().decode("utf-8-sig"), a.text.suffix.lower()
@@ -147,7 +157,7 @@ def main():
                 p.error("需要本地 faster-whisper 模型目录")
             raw, fmt, a.kind = transcribe(a.video, a.model, a.ffmpeg, a.prompt), ".txt", "asr"
         print("ready" if raw else "missing_transcript", save(meta, raw, fmt, a.kind, a.out))
-    except (ValueError, OSError, ImportError, subprocess.CalledProcessError) as e:
+    except (ValueError, OSError, UnicodeDecodeError, ImportError, subprocess.CalledProcessError) as e:
         p.error(str(e))
 
 

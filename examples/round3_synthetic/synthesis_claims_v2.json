@@ -1,0 +1,344 @@
+{
+  "schema_version": 2,
+  "revision": "round3_fix_v2",
+  "topic_question": "每天只有半小时，怎样消化积压的知识视频？",
+  "article_title": "每天只有半小时，积压的知识视频怎么消化？",
+  "material_disclaimer": "合成对照演示（C 为独立修订版，非真实视频效果验证）：三份材料均为执行者原创无时间戳文本短讲（CC0 1.0），非真实账号；观点重合是材料设定，不等于真实多位独立作者相互印证。",
+  "direct_answer": "先花一分钟写下一个具体问题，别按收藏顺序硬刷。想筛资讯可参考甲的两倍速快筛，想学方法按乙的原速慢看复述，丙另有先看五分钟判密度的折中法。笔记写清结论、条件与出处；删留看你要清爽还是留灵感。三组数字口径不同，不能互比。",
+  "direct_answer_claim_ids": [
+    "v2_problem",
+    "v2_q2_screen",
+    "v2_q2_learn",
+    "v2_q2_density",
+    "v2_notes_common",
+    "v2_keep",
+    "v2_n1",
+    "v2_n2",
+    "v2_n3"
+  ],
+  "questions": [
+    {
+      "id": "q_start",
+      "title": "一、先定目标：半小时用来解决哪一个问题？"
+    },
+    {
+      "id": "q_speed",
+      "title": "二、倍速怎么开：看你今晚想筛信息还是想学会"
+    },
+    {
+      "id": "q_keep",
+      "title": "三、两周没点开：清掉、留着还是先存个索引"
+    },
+    {
+      "id": "q_num",
+      "title": "四、三组数字各算各的，别放一起比输赢"
+    },
+    {
+      "id": "q_edge",
+      "title": "五、只是一家之言的技巧，与没人回答的空白"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "s1",
+      "label": "讲稿甲",
+      "short_label": "甲",
+      "platform": "douyin",
+      "platform_item_id": "7300000000000000101",
+      "version_id": "vb6b6053999a5c34d",
+      "rights_basis": "执行者原创撰写并以 CC0 1.0 公开贡献（自有权利）",
+      "relevance_reason": "提供筛选导向的速度策略、笔记三要素与清理主张",
+      "evidence_limitations": "纯文本无时间戳；半小时 6 条为个人估算口径，无计时流水"
+    },
+    {
+      "source_key": "s2",
+      "label": "讲稿乙",
+      "short_label": "乙",
+      "platform": "douyin",
+      "platform_item_id": "7300000000000000102",
+      "version_id": "ve8b2fbfeab0bb975",
+      "rights_basis": "执行者原创撰写并以 CC0 1.0 公开贡献（自有权利）",
+      "relevance_reason": "提供方法内化速度观、适用边界硬规矩与长尾保留立场",
+      "evidence_limitations": "纯文本无时间戳；20% 到 50% 为非对照个人自报，样本量未给"
+    },
+    {
+      "source_key": "s3",
+      "label": "讲稿丙",
+      "short_label": "丙",
+      "platform": "douyin",
+      "platform_item_id": "7300000000000000103",
+      "version_id": "vcde212d30ef62cf2",
+      "rights_basis": "执行者原创撰写并以 CC0 1.0 公开贡献（自有权利）",
+      "relevance_reason": "提供先慢后快节奏、关键词检索、导出备份与动作示范边界",
+      "evidence_limitations": "纯文本无时间戳；导出做法与 10 条笔记在原文中未显式绑定"
+    }
+  ],
+  "claims": [
+    {
+      "id": "v2_problem",
+      "category": "common",
+      "question_id": "q_start",
+      "statement": "三家都主张先写下具体问题再挑片，明确反对按收藏顺序刷的是甲。甲一分钟写一个问题、无关不点；乙把问题写成具体判断题；丙还会先猜答案再对照。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 2,
+          "quote": "先用一分钟写下今天要解决的一个问题，凡是跟这个问题无关的视频今天一律不点开"
+        },
+        {
+          "source_key": "s2",
+          "segment_id": 2,
+          "quote": "最好把问题写成一句判断题，比如某种结构适不适合拿来写周报"
+        },
+        {
+          "source_key": "s3",
+          "segment_id": 2,
+          "quote": "开始前写下今天要解决的具体问题同样重要，但我还会多走一步：先写下自己猜的答案"
+        }
+      ]
+    },
+    {
+      "id": "v2_focus",
+      "category": "common",
+      "question_id": "q_start",
+      "statement": "甲和丙还建议同主题集中看：甲留完整半小时，不在通勤零碎刷十段；丙按主题分组只取一小叠。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 6,
+          "quote": "不如留出一整段完整的半小时集中处理同一主题"
+        },
+        {
+          "source_key": "s3",
+          "segment_id": 1,
+          "quote": "先按主题给收藏分组，每次只取同一主题的一小叠来处理"
+        }
+      ]
+    },
+    {
+      "id": "v2_notes_common",
+      "category": "common",
+      "question_id": "q_start",
+      "statement": "做笔记的共同底线：甲和乙都要求写清结论与出处并注明条件；甲看结论、成立条件和出处段，乙再补一句适用边界。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 4,
+          "quote": "结论是什么、在什么条件下成立、出处是哪一段"
+        },
+        {
+          "source_key": "s2",
+          "segment_id": 4,
+          "quote": "每张卡片除了写结论和段落出处，还必须写一句适用边界"
+        }
+      ]
+    },
+    {
+      "id": "v2_notes_yi",
+      "category": "unique",
+      "question_id": "q_start",
+      "unique_to": "s2",
+      "statement": "乙还设了完成门槛：写不出这个方法在什么情况下失效，就不算做完卡片（仅乙提出）。",
+      "citations": [
+        {
+          "source_key": "s2",
+          "segment_id": 4,
+          "quote": "这个方法在什么情况下会失效，写不出这句话就不算做完卡片"
+        }
+      ]
+    },
+    {
+      "id": "v2_notes_jia",
+      "category": "unique",
+      "question_id": "q_start",
+      "unique_to": "s1",
+      "statement": "甲还单独建议重复常识不必反复抄笔记，省出记录时间（仅甲提出）。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 4,
+          "quote": "重复的常识建议不要反复抄笔记"
+        }
+      ]
+    },
+    {
+      "id": "v2_q2_screen",
+      "category": "conditional_diff",
+      "question_id": "q_speed",
+      "statement": "筛资讯求快时，甲对行业概览、观点评论直接两倍速，片头前 30 秒说不出核心结论就跳过（甲的「30 秒筛选闸」个人规则）。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 3,
+          "quote": "直接开两倍速看，片头前 30 秒如果还没说出本期核心结论，就整条跳过，我叫它 30 秒筛选闸"
+        }
+      ]
+    },
+    {
+      "id": "v2_q2_learn",
+      "category": "conditional_diff",
+      "question_id": "q_speed",
+      "statement": "学方法求懂时，乙建议先分清筛选还是学习：方法类不开两倍速，用原速或不超过 1.25 倍速，半小时精看一条并暂停复述想自己的例子。",
+      "citations": [
+        {
+          "source_key": "s2",
+          "segment_id": 1,
+          "quote": "先想清楚这次半小时是要快速筛选信息，还是要把一个方法学会，两种目的的做法完全不同"
+        },
+        {
+          "source_key": "s2",
+          "segment_id": 3,
+          "quote": "建议原速或者一点二五倍速以下播放，半小时精看一条并暂停复述"
+        }
+      ]
+    },
+    {
+      "id": "v2_q2_density",
+      "category": "conditional_diff",
+      "question_id": "q_speed",
+      "statement": "丙的独立折中方案：先原速看前五分钟判断信息密度，全是重复铺垫再升两倍速，关键步骤切回原速。",
+      "citations": [
+        {
+          "source_key": "s3",
+          "segment_id": 3,
+          "quote": "先用原速看前五分钟判断信息密度，全是重复铺垫再升到两倍速，遇到关键步骤再切回原速"
+        }
+      ]
+    },
+    {
+      "id": "v2_edit_budget",
+      "category": "editor_inference",
+      "question_id": "q_speed",
+      "statement": "编辑建议（未经三份原稿验证的时间分配推论）：甲是半小时看后再花五分钟写备忘，共约 35 分钟，超半小时预算；严格只有半小时时，把最后 5 分钟留给写备忘（看 25 分钟、写 5 分钟）。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 6,
+          "quote": "留出一整段完整的半小时集中处理同一主题，结束后再花五分钟把筛出来的两条结论写进同一篇备忘里"
+        }
+      ]
+    },
+    {
+      "id": "v2_keep",
+      "category": "real_divergence",
+      "question_id": "q_keep",
+      "statement": "删留取向三家不同。甲为当下减负主张：连续两周没因具体问题回看，就直接取消收藏或归档。乙怕丢掉几个月后才用得上的跨领域灵感：反对两周没碰就删，主张打低优先级标签放长尾区、定期扫标题。丙更看重删后能否找回：清理前把标题、一句话摘要和链接导进本地表格，删不删都行。",
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 5,
+          "quote": "连续两周都没有因为具体问题翻出来看过的视频，直接取消收藏或者归档清掉"
+        },
+        {
+          "source_key": "s2",
+          "segment_id": 5,
+          "quote": "打低优先级标签放进长尾区，只定期扫一眼标题而不强求看完"
+        },
+        {
+          "source_key": "s3",
+          "segment_id": 5,
+          "quote": "把标题、一句话摘要和链接导进本地表格再清理列表"
+        }
+      ]
+    },
+    {
+      "id": "v2_n1",
+      "category": "numeric_scope",
+      "question_id": "q_num",
+      "statement": "甲给的是速览处理量：",
+      "numeric": {
+        "value": "约 6 条（各约 8 分钟）",
+        "unit": "条（半小时）",
+        "scope": "速览条数，非精学掌握",
+        "condition": "行业概览类两倍速筛选的个人估算"
+      },
+      "citations": [
+        {
+          "source_key": "s1",
+          "segment_id": 3,
+          "quote": "半小时大约能过完 6 条 8 分钟左右的视频，注意这是速览条数，不等于精学掌握"
+        }
+      ]
+    },
+    {
+      "id": "v2_n2",
+      "category": "numeric_scope",
+      "question_id": "q_num",
+      "statement": "乙给的是留存比例：",
+      "numeric": {
+        "value": "约 20% 到约 50%（差约 30 个百分点）",
+        "unit": "%（要点占比）",
+        "scope": "一周后复述要点比例",
+        "condition": "个人非对照自报，样本量与执行强度未严控，不作因果外推"
+      },
+      "citations": [
+        {
+          "source_key": "s2",
+          "segment_id": 6,
+          "quote": "一周后能自己复述出来的要点比例大约从 20% 提高到 50%。这只是我个人的非对照记录，样本量和执行强度都没严格控制"
+        }
+      ]
+    },
+    {
+      "id": "v2_n3",
+      "category": "numeric_scope",
+      "question_id": "q_num",
+      "statement": "丙给的是批次笔记量。三者对象与时间窗不同，不能互比：",
+      "numeric": {
+        "value": "约 10 条",
+        "unit": "条（周末两小时）",
+        "scope": "速览笔记批次产出量",
+        "condition": "个人整理估算；同段导出做法与这 10 条原文未显式绑定"
+      },
+      "citations": [
+        {
+          "source_key": "s3",
+          "segment_id": 5,
+          "quote": "按我周末两小时集中整理的口径，大约能整理 10 条速览笔记，但按批次小时统计，不适合和每天半小时的条数直接比"
+        }
+      ]
+    },
+    {
+      "id": "v2_edge_search",
+      "category": "unique",
+      "question_id": "q_edge",
+      "unique_to": "s3",
+      "statement": "丙单独给出文字稿关键词定位法：搜问题关键词，只回看命中段前后各一小段，甲、乙未专门讲这步；语气、停顿或演示看不懂仍要回原片确认。",
+      "citations": [
+        {
+          "source_key": "s3",
+          "segment_id": 4,
+          "quote": "先搜跟今天问题相关的关键词，只挑命中段落前后各一小段回看核对，比从头看整条省时间。但语气、停顿和现场演示看不懂的地方，仍要回原片确认"
+        }
+      ]
+    },
+    {
+      "id": "v2_edge_action",
+      "category": "unique",
+      "question_id": "q_edge",
+      "unique_to": "s3",
+      "statement": "仅丙提醒：器材调节、乐器指法等动作示范类视频光靠读文字学不会，必须看原画面跟着练。",
+      "citations": [
+        {
+          "source_key": "s3",
+          "segment_id": 6,
+          "quote": "光靠半小时读文字是学不会的，这类内容必须专门留出时间看原画面跟着练"
+        }
+      ]
+    },
+    {
+      "id": "v2_edge_unans",
+      "category": "unanswered",
+      "question_id": "q_edge",
+      "statement": "三份讲稿都没回答的一件事：几年前的软件教程或规则讲解，今天是否已过时？",
+      "why_unanswered": "三家只给了按两周是否回看决定去留的规则，未给判断旧知识失效的标准",
+      "needed_evidence": "对照官方版本公告、最新规则说明或近期实测核验时效",
+      "citations": []
+    }
+  ],
+  "provenance_meta": {
+    "writer_label": "C 修订版正文由本地 synthesis 程序渲染排版并生成引用/CSV；主张与文字由执行者依据三份原稿独立重新撰写（参考验收意见，未复制负责人示范稿文字），非软件自动语义抽取",
+    "claims_writer_label": "AI 执行者独立重写 + 程序强制版本/新鲜度/权利/引文子串与分类校验；C 经一轮定向返修编辑，A/B 一次生成冻结，未做真人盲测",
+    "material_kind_label": "原创合成演示材料 · C 修订版（初版另存存档）"
+  }
+}
